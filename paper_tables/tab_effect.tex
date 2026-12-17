@@ -1,0 +1,18 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{VisDrone test-dev ($n=17$)} & \multicolumn{3}{c}{UAVDT test ($n=20$)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Tracker & HL & 95\% CI & $r_{\mathrm{rb}}$ & HL & 90\% CI & $r_{\mathrm{rb}}$\\
+\midrule
+ByteTrack & +4.11 & [+1.33, +6.87] & 0.97 & +0.00$^{\dagger}$ & [$-$0.06, +0.07] & 0.02\
+OC-SORT & +2.40 & [+0.61, +5.96] & 0.93 & +0.07$^{\dagger}$ & [$-$0.01, +0.20] & 0.36\
+BoT-SORT & +4.75 & [+1.72, +8.56] & 0.93 & +0.58 & [+0.04, +1.21] & 0.58\
+Deep OC-SORT & +3.40 & [+0.99, +6.18] & 0.93 & $-$0.01$^{\dagger}$ & [$-$0.21, +0.13] & $-$0.06\
+Hybrid-SORT & +2.47 & [+0.57, +4.52] & 0.91 & +0.32 & [$-$0.12, +0.96] & 0.28\
+BoostTrack & +3.90 & [+1.93, +6.40] & 0.92 & +0.05$^{\dagger}$ & [$-$0.19, +0.15] & 0.19\
+\midrule
+StrongSORT+R & +2.51 & [+0.56, +5.45] & 0.99 & -- & -- & --\
+OccluBoost+R & +2.26 & [+0.73, +5.23] & 0.86 & -- & -- & --\
+TrackTrack+R & +1.35 & [+0.03, +4.24] & 0.78 & -- & -- & --\
+\bottomrule
+\end{tabular}

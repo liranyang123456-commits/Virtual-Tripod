@@ -1,0 +1,8 @@
+{
+ "dataset": "visdrone",
+ "split": "val",
+ "det_tag": "v11l_1280",
+ "fallback_var_work2": 0.0054315905357861655,
+ "fallback_rot2_rad2": 2.185157631058167e-07,
+ "frames": 2839
+}

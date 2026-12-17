@@ -1,0 +1,10 @@
+# Versions used for the paper (Python 3.10.12, Ubuntu 22.04).
+torch==2.14.1          # CUDA 13.0 build
+ultralytics>=8.4,<8.5
+boxmot==26.0.0
+opencv-python>=4.11,<4.12
+numpy==2.2.6
+scipy==1.15.3
+matplotlib
+# TrackEval is used from a source checkout ($TRACKEVAL), patched only for
+# NumPy 2 compatibility (np.float / np.int aliases).

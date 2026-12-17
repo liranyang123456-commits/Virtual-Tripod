@@ -1,0 +1,114 @@
+{
+ "dataset": "uavdt",
+ "split": "test",
+ "frames": 16572,
+ "failure_rate": 0.0,
+ "rejected_rate": 0.0,
+ "no_fit_rate": 0.0,
+ "failure_rate_by_quintile": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "failure_rate_by_rel_bin": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "frames_by_rel_bin": [
+  13066,
+  3028,
+  388,
+  61,
+  29
+ ],
+ "failure_rate_dose_gt5": 0.0,
+ "frames_dose_gt5": 313,
+ "sd_centre_px_median": 0.1212269401043114,
+ "per_sequence": {
+  "M0203": {
+   "failure_rate": 0.0,
+   "max_dose": 56.54249499244043
+  },
+  "M0205": {
+   "failure_rate": 0.0,
+   "max_dose": 5.711456406876311
+  },
+  "M0208": {
+   "failure_rate": 0.0,
+   "max_dose": 1.1510514403329704
+  },
+  "M0209": {
+   "failure_rate": 0.0,
+   "max_dose": 1.443067365253145
+  },
+  "M0403": {
+   "failure_rate": 0.0,
+   "max_dose": 1.025987649606332
+  },
+  "M0601": {
+   "failure_rate": 0.0,
+   "max_dose": 18.046677146905736
+  },
+  "M0602": {
+   "failure_rate": 0.0,
+   "max_dose": 19.230297704922098
+  },
+  "M0606": {
+   "failure_rate": 0.0,
+   "max_dose": 3.2483413990660397
+  },
+  "M0701": {
+   "failure_rate": 0.0,
+   "max_dose": 0.638342231328499
+  },
+  "M0801": {
+   "failure_rate": 0.0,
+   "max_dose": 1.6833744630198275
+  },
+  "M0802": {
+   "failure_rate": 0.0,
+   "max_dose": 0.8484670261468168
+  },
+  "M1001": {
+   "failure_rate": 0.0,
+   "max_dose": 2.07127683041418
+  },
+  "M1004": {
+   "failure_rate": 0.0,
+   "max_dose": 1.9587763731472172
+  },
+  "M1007": {
+   "failure_rate": 0.0,
+   "max_dose": 4.174989352818943
+  },
+  "M1009": {
+   "failure_rate": 0.0,
+   "max_dose": 1.966873095975515
+  },
+  "M1101": {
+   "failure_rate": 0.0,
+   "max_dose": 3.2512461390986624
+  },
+  "M1301": {
+   "failure_rate": 0.0,
+   "max_dose": 3.7735422782296784
+  },
+  "M1302": {
+   "failure_rate": 0.0,
+   "max_dose": 3.651579836694061
+  },
+  "M1303": {
+   "failure_rate": 0.0,
+   "max_dose": 1.4670907997267617
+  },
+  "M1401": {
+   "failure_rate": 0.0,
+   "max_dose": 3.2341907506141614
+  }
+ }
+}
