@@ -85,9 +85,9 @@ def make_fig_sota():
     sota = load_json(DATA / "sota.json")
     ext = load_json(DATA / "ext_sota_report.json")
 
-    fig = plt.figure(figsize=(W_FULL, 143 * MM))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.96], hspace=0.58,
-                          wspace=0.19, left=0.145, right=0.985, top=0.955, bottom=0.06)
+    fig = plt.figure(figsize=(160 * MM, 130 * MM))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.94], hspace=0.62,
+                          wspace=0.18, left=0.125, right=0.985, top=0.955, bottom=0.065)
     axa, axb = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 1])
     axc, axd = fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1])
     for ax in (axa, axb):
@@ -161,11 +161,11 @@ def make_fig_sota():
     axb.set_title("UAVDT-M test (6 core trackers)", fontsize=7.0, color=S.NAVY, pad=3)
 
     h, lab = axa.get_legend_handles_labels()
-    leg = fig.legend(h, lab, loc="upper center", ncol=5, fontsize=5.5,
-                     bbox_to_anchor=(0.56, 0.525), handletextpad=0.25, columnspacing=0.80,
+    leg = fig.legend(h, lab, loc="upper center", ncol=5, fontsize=5.7,
+                     bbox_to_anchor=(0.555, 0.532), handletextpad=0.30, columnspacing=0.95,
                      frameon=True, facecolor="#F8FAFC", edgecolor=S.BORDER,
                      title="Open marker: no CMC   |   Filled marker: exact-similarity SOF CMC   (arrow = effect of CMC)",
-                     title_fontsize=5.6)
+                     title_fontsize=5.8)
     leg.get_frame().set_linewidth(0.55)
 
     # (c) VisDrone per-sequence dHOTA

@@ -129,6 +129,31 @@ def pooled_regression(sota, rel):
     return out
 
 
+def exact_wilcoxon_p(d):
+    d = np.asarray(d, float)
+    d = d[np.abs(d) > 1e-12]
+    n = len(d)
+    if n < 2:
+        return 1.0
+    ranks = np.argsort(np.argsort(np.abs(d))) + 1
+    w_pos = int(round(ranks[d > 0].sum()))
+    total = n * (n + 1) // 2
+    w = min(w_pos, total - w_pos)
+    pmf = signed_rank_null(n)
+    return float(min(1.0, 2.0 * pmf[:w + 1].sum()))
+
+
+def holm_adjust(pvals):
+    m = len(pvals)
+    order = np.argsort(pvals)
+    adj = np.empty(m, dtype=float)
+    run = 0.0
+    for r, idx in enumerate(order):
+        run = max(run, min(1.0, (m - r) * pvals[idx]))
+        adj[idx] = run
+    return adj.tolist()
+
+
 def main():
     sota = json.load(open(os.path.join(FIG, "sota.json")))
     rel = json.load(open(os.path.join(FIG, "rel_dose.json")))
@@ -140,39 +165,59 @@ def main():
             d = sota[ds]["trackers"][t]["dHOTA_seq"]
             res["trackers"][ds][t] = summarise(d)
             res["trackers"][ds][t]["name"] = sota[ds]["trackers"][t]["name"]
+            res["trackers"][ds][t]["p_raw"] = exact_wilcoxon_p(d)
             res["trackers"][ds][t]["p_holm"] = sota[ds]["trackers"][t]["p_holm"]
     for t in EXT_TRACKERS:
         ps_s, ps_o = ext[t]["sof"]["per_seq"], ext[t]["off"]["per_seq"]
         d = [100.0 * (ps_s[s]["HOTA"] - ps_o[s]["HOTA"]) for s in sorted(ps_s)]
         res["trackers"]["vd"][t] = summarise(d)
         res["trackers"]["vd"][t]["name"] = EXT_NAMES[t]
+        res["trackers"]["vd"][t]["p_raw"] = exact_wilcoxon_p(d)
+    all9 = TRACKERS + EXT_TRACKERS
+    ph9 = holm_adjust([res["trackers"]["vd"][t]["p_raw"] for t in all9])
+    for t, ph in zip(all9, ph9):
+        res["trackers"]["vd"][t]["p_holm_9"] = ph
     res["pooled"] = pooled_regression(sota, rel)
     json.dump(res, open(os.path.join(FIG, "stats_equiv.json"), "w"), indent=1)
 
     def fmt(x):
         return f"{x:+.2f}".replace("-", "$-$")
 
-    lines = [r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
-             r" & \multicolumn{3}{c}{VisDrone test-dev ($n=17$)} & "
-             r"\multicolumn{3}{c}{UAVDT test ($n=20$)}\\",
-             r"\cmidrule(lr){2-4}\cmidrule(l){5-7}",
-             r"Tracker & HL & 95\% CI & $r_{\mathrm{rb}}$ & HL & 90\% CI & "
-             r"$r_{\mathrm{rb}}$\\", r"\midrule"]
+    def fmtp(p):
+        return "$<$0.001" if p < 0.001 else f"{p:.3f}"
+
+    lines = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrcrrrc@{}}", r"\toprule",
+             r" & \multicolumn{4}{c}{VisDrone2019-MOT test-dev ($n=17$)} & "
+             r"\multicolumn{4}{c}{UAVDT-M test ($n=20$)}\\",
+             r"\cmidrule(lr){2-5}\cmidrule(l){6-9}",
+             r"Tracker & HL & 95\% CI & $r_{\mathrm{rb}}$ & $p_{\mathrm{Holm}}$ & "
+             r"HL & 90\% CI & $r_{\mathrm{rb}}$ & TOST\\", r"\midrule"]
     for t in TRACKERS:
         v, u = res["trackers"]["vd"][t], res["trackers"]["ua"][t]
-        eq = r"$^{\dagger}$" if u["equivalent"] else ""
+        tost = r"Equiv.$^{\dagger}$" if u["equivalent"] else "Non-eq."
         lines.append(
             f"{v['name']} & {fmt(v['HL'])} & [{fmt(v['ci95'][0])}, "
-            f"{fmt(v['ci95'][1])}] & {v['r_rb']:.2f} & {fmt(u['HL'])}{eq} & "
-            f"[{fmt(u['ci90'][0])}, {fmt(u['ci90'][1])}] & "
-            f"{u['r_rb']:.2f}\\".replace(" -0.", " $-$0."))
+            f"{fmt(v['ci95'][1])}] & {v['r_rb']:.2f} & {fmtp(v['p_holm_9'])} & "
+            f"{fmt(u['HL'])} & [{fmt(u['ci90'][0])}, {fmt(u['ci90'][1])}] & "
+            f"{u['r_rb']:.2f} & {tost}\\\\ ".replace(" -0.", " $-$0.").rstrip())
     lines.append(r"\midrule")
     for t in EXT_TRACKERS:
         v = res["trackers"]["vd"][t]
         lines.append(
             f"{v['name']} & {fmt(v['HL'])} & [{fmt(v['ci95'][0])}, "
-            f"{fmt(v['ci95'][1])}] & {v['r_rb']:.2f} & -- & -- & --\\")
-    lines += [r"\bottomrule", r"\end{tabular}"]
+            f"{fmt(v['ci95'][1])}] & {v['r_rb']:.2f} & {fmtp(v['p_holm_9'])} & "
+            f"-- & -- & -- & --\\\\")
+    lines.append(r"\midrule")
+    p_only = res["pooled"]["share_only"]
+    p_both = res["pooled"]["share_and_dataset"]
+    raw_diff = res["pooled"]["dataset_only_diff"]
+    lines.append(
+        r"\multicolumn{9}{@{}P{0.98\linewidth}@{}}{\emph{Pooled cross-benchmark regression ($n=37$ sequences, 20{,}000 sequence-bootstrap resamples):}} \\")
+    lines.append(
+        f"\\multicolumn{{9}}{{@{{}}P{{0.98\\linewidth}}@{{}}}}{{Mean 6-tracker $\\Delta$HOTA vs.\\ share of $\\tilde d_t\\ge 0.25$ frames: "
+        f"slope $+{p_only['beta'][1]:.2f}$ pts per $10\\%$ share (95\\% CI $[+{p_only['ci95'][1][0]:.2f}, +{p_only['ci95'][1][1]:.2f}]$); "
+        f"raw VisDrone--UAVDT gap ${raw_diff:.2f}\\to {-p_both['beta'][2]:.2f}$ pts ($[{ -p_both['ci95'][2][1]:.2f}, {-p_both['ci95'][2][0]:.2f}]$).}} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular*}"]
     with open(os.path.join(TAB, "tab_effect.tex"), "w", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
 
