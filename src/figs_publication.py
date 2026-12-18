@@ -18,7 +18,7 @@ import numpy as np
 import ijcv_style as S
 
 ROOT = S.ROOT
-DATA = ROOT / "figdata"
+DATA = ROOT / "figdata" if (ROOT / "figdata").exists() else ROOT / "results"
 OUT = S.OUT
 W_FULL = S.W_FULL
 MM = S.MM

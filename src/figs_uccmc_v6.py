@@ -18,7 +18,8 @@ from figs_v3 import DATA, INK, INK2, MM, OUT, W_FULL, panel_letter
 
 ROOT = Path(__file__).resolve().parent.parent
 UC_DIR = DATA / "uccmc_td"
-TAB_DIR = ROOT / "paper" / "tables"
+TAB_DIR = ROOT / "paper" / "tables" if (ROOT / "paper" / "tables").exists() else ROOT / "paper_tables"
+TAB_DIR.mkdir(parents=True, exist_ok=True)
 
 COL = {
     "bytetrack": "#257de0",

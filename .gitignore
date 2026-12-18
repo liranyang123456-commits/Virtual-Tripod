@@ -3,6 +3,13 @@ __pycache__/
 .DS_Store
 env.sh
 runs/
+bench_cache/
+bench_runs/
+figs/
 *.pt
 *.pth
-
+*.pptx
+*.mp4
+video/clips/
+video/slides/
+video/build*/

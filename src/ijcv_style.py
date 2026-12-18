@@ -27,9 +27,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "figdata" / "v3"
-VIS = ROOT / "figdata" / "vis_assets"
-OUT = ROOT / "paper" / "figs"
+DATA = ROOT / "figdata" / "v3" if (ROOT / "figdata" / "v3").exists() else ROOT / "results"
+VIS = ROOT / "figdata" / "vis_assets" if (ROOT / "figdata" / "vis_assets").exists() else ROOT / "results" / "vis_assets"
+TAB = ROOT / "paper" / "tables" if (ROOT / "paper" / "tables").exists() else ROOT / "paper_tables"
+OUT = ROOT / "paper" / "figs" if (ROOT / "paper").exists() else ROOT / "figs"
+OUT.mkdir(parents=True, exist_ok=True)
 
 MM = 1.0 / 25.4
 W_FULL = 122.0 * MM      # svjour3 exact textwidth (~4.80 in)

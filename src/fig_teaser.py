@@ -32,7 +32,7 @@ LABELS = ["<.05", ".05–.1", ".1–.25", ".25–.5", "≥.5"]
 
 
 def main():
-    rel = json.load(open(os.path.join(ROOT, "figdata", "v3", "rel_dose.json")))
+    rel = json.load(open(os.path.join(str(base.DATA), "rel_dose.json"), encoding="utf-8"))
     vd = rel["sets"]["visdrone"]["bins"]["bytetrack"]
     pooled = rel["pooled"]["bytetrack"]
     gt_vd = np.array(vd["gt"], float)
@@ -103,7 +103,7 @@ def main():
     b.legend(loc="upper right", fontsize=6.0, borderaxespad=0.2)
     base.panel_letter(b, "c")
 
-    out = os.path.join(ROOT, "paper", "figs", "fig_teaser.png")
+    out = os.path.join(str(base.OUT), "fig_teaser.png")
     fig.savefig(out)
     print(out, f"VisDrone {hv:.2f}% UAVDT {hu:.2f}% ratio {hv / hu:.2f}")
 

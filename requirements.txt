@@ -1,10 +1,15 @@
-# Versions used for the paper (Python 3.10.12, Ubuntu 22.04).
-torch==2.14.1          # CUDA 13.0 build
-ultralytics>=8.4,<8.5
+# Core dependencies (Python >= 3.10).
+# Paper benchmark environment: Ubuntu 22.04, Python 3.10.12, NVIDIA container
+# PyTorch 2.14.1+cu130 (install any PyPI/conda PyTorch >= 2.4 matching your CUDA),
+# Ultralytics 8.4.x, BoxMOT 26.0.0, OpenCV 4.11.0, NumPy 2.2.6, SciPy 1.15.3.
+torch>=2.4.0
+torchvision>=0.19.0
+ultralytics>=8.3.0,<8.5.0
 boxmot==26.0.0
-opencv-python>=4.11,<4.12
-numpy==2.2.6
-scipy==1.15.3
-matplotlib
-# TrackEval is used from a source checkout ($TRACKEVAL), patched only for
-# NumPy 2 compatibility (np.float / np.int aliases).
+opencv-python>=4.10.0,<4.12.0
+numpy>=2.0.0,<2.4.0
+scipy>=1.13.0
+matplotlib>=3.8.0
+Pillow>=10.0.0
+# TrackEval is loaded from a source checkout ($TRACKEVAL or ./TrackEval);
+# src/bench_eval.py automatically applies NumPy 2.x compatibility aliases.

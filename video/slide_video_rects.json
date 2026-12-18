@@ -1,0 +1,83 @@
+{
+  "2": {
+    "clip": "clip1_k1_turn.mp4",
+    "rect": [
+      64,
+      150,
+      1106,
+      622
+    ]
+  },
+  "6": {
+    "clip": "clip2_multitracker.mp4",
+    "rect": [
+      64,
+      150,
+      1106,
+      622
+    ]
+  },
+  "9": {
+    "clip": "clip3_valcal_dense.mp4",
+    "rect": [
+      64,
+      150,
+      1064,
+      598
+    ]
+  },
+  "11": {
+    "clip": "clip4_cross_benchmark.mp4",
+    "rect": [
+      64,
+      150,
+      1078,
+      606
+    ]
+  },
+  "13": {
+    "clip": "clip5_state_coupling.mp4",
+    "rect": [
+      64,
+      150,
+      1064,
+      598
+    ]
+  },
+  "15": {
+    "clip": "clip6_virtual_cam_L4.mp4",
+    "rect": [
+      64,
+      150,
+      1064,
+      598
+    ]
+  },
+  "16": {
+    "clip": "clip7_k8_lowfps.mp4",
+    "rect": [
+      64,
+      150,
+      1050,
+      590
+    ]
+  },
+  "17": {
+    "clip": "clip8_noise_leverarm.mp4",
+    "rect": [
+      64,
+      150,
+      1050,
+      590
+    ]
+  },
+  "20": {
+    "clip": "clip9_vggt_midair.mp4",
+    "rect": [
+      64,
+      150,
+      1106,
+      622
+    ]
+  }
+}

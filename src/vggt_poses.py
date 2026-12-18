@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decode VGGT dump -> per-view w2c poses json (run on 30599 venv)."""
+"""Decode VGGT dump -> per-view w2c poses json."""
 import argparse
 import json
 import sys

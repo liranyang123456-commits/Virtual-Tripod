@@ -43,7 +43,7 @@ def main():
         ("FOLT '23",       42.1, 56.9, (-0.9,  0.5), "right"),
         ("DroneMOT '24",   43.7, 58.6, (-1.0,  0.9), "right"),
         ("MM-Tracker '25", 44.7, 58.3, ( 0.9, -1.6), "left"),
-        ("RAMOTS '25",     43.5, 61.5, (-0.9,  0.6), "right"),
+        ("RAMOTS '24",     43.5, 61.5, (-0.9,  0.6), "right"),
         ("AMOT '26",       46.0, 61.4, ( 1.0, -0.4), "left"),
     ]
     for idx, (nm, mota, idf1, (dx, dy), ha) in enumerate(pub_std):
@@ -109,7 +109,7 @@ def main():
         ("TrackTrack+R (val)+UC", 100*tt_vc["HOTA"],  S.NAVY),
         ("BoT-SORT+R (val)+UC",   100*bs_vc["HOTA"],  S.TEAL),
         ("ByteTrack (val)+UC",    100*bt_vc["HOTA"],  S.TEAL),
-        ("RAMOTS '25 (YOLOv8l)",  48.1,               "#94A3B8"),
+        ("RAMOTS '24 (YOLOv8l)",  48.1,               "#94A3B8"),
         ("ByteTrack (def.)+SOF",  100*bt_sof["HOTA"], S.BLUE),
         ("ByteTrack (def., off)", 100*bt_off["HOTA"], S.VERM),
         ("OMCTrack '24 (v8-s)",   43.3,               "#94A3B8"),

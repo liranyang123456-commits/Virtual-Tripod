@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import os
 import pickle
 import sys
 import time
@@ -43,7 +44,15 @@ from bench_track import (
     write_mot,
 )
 
-TT_ROOT = Path("/tmp/ext_sota/tracktrack")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+TT_ROOT = Path(
+    os.environ.get(
+        "TRACKTRACK_ROOT",
+        str(_REPO_ROOT / "TrackTrack")
+        if (_REPO_ROOT / "TrackTrack").exists()
+        else "/tmp/ext_sota/tracktrack",
+    )
+)
 
 
 def _ensure_tracktrack_importable():

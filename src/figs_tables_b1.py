@@ -20,7 +20,8 @@ import figs_v3 as base  # noqa: F401
 from figs_v3 import DATA, INK, INK2, MM, OUT, W_FULL, panel_letter
 
 ROOT = Path(__file__).resolve().parent.parent
-TAB = ROOT / "paper" / "tables"
+TAB = ROOT / "paper" / "tables" if (ROOT / "paper" / "tables").exists() else ROOT / "paper_tables"
+TAB.mkdir(parents=True, exist_ok=True)
 
 
 def sfmt(x, nd=2):

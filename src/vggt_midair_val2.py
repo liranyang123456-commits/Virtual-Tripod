@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate VGGT camera rotations against Mid-Air ground truth (v2).
 
-Part A (`infer`, 30599, VGGT venv): for each trajectory, VGGT on the same
+Part A (`infer`, VGGT environment): for each trajectory, VGGT on the same
 view selection as the VisDrone release (stride 2 frames, up to 64 views,
 long side 518 px, fp32) with two input preprocessings:
   release : ImageNet mean/std applied before the model (what vggt_dump.py

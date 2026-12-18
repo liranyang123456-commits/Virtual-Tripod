@@ -1,0 +1,43 @@
+Virtual Tripod: Causal Measurement and Uncertainty-Calibrated Ego-Motion Compensation for Aerial Multi-Object Tracking, submitted to the International Journal of Computer Vision.
+===
+On a moving drone, a single yaw or bank shifts every pixel at once. Watch this real VisDrone turn with a synchronized 2.4x target close-up below and live pose-free camera dose at the bottom. Uncompensated tracking on the left suffers 17 switches in one frame and 264 overall. Exact-similarity compensation and UC-CMC keep tracks locked, lifting HOTA by 16.4 points to 56.2 and cutting switches by 84 percent, even on a sharper 27.5-pixel-per-frame turn.
+===
+Compensation helps strongly on VisDrone yet looks neutral on UAVDT because cross-paper tables conflate detectors, toolkits, and missing poses. Relative to target size, high camera-motion frames occur nine times more often on VisDrone.
+===
+Virtual Tripod combines pose-free 2D dose measurement, a zero-leakage paired benchmark across ten trackers and four datasets, and our training-free UC-CMC compensator.
+===
+Four closed-form derivations guide the design: warp error scales with static inlier spread, RANSAC ignores foreground traffic regardless of area, Frobenius projection eliminates four-corner covariance corruption, and lever-arm variance drives fallback, covariance injection, and radial gating under 0.45 milliseconds.
+===
+Watch synchronized two-by-two tracking across both motion and appearance paradigms under identical YOLO11l detections and OSNet embeddings. On this rapid intersection turn, BoT-SORT gains 15.2 HOTA points and cuts switches from 69 to 6, while CVPR 2025 TrackTrack gains 8.4 points and drops switches from 69 to 8. On the arterial clip, both ByteTrack and TrackTrack finish with just two switches.
+===
+Across all nine compensable trackers on VisDrone test-dev, exact-similarity compensation adds 2.2 to 4.7 HOTA purely through association accuracy, cutting switches by 42 to 75 percent, while UAVDT remains near zero.
+===
+Non-parametric tests confirm the split: every VisDrone tracker clears Holm-adjusted p below 0.003, while four of six UAVDT trackers pass formal equivalence to zero. Relative-dose exposure explains the cross-benchmark gap.
+===
+Default trackers inherit high pedestrian thresholds from MOT17. Calibrating detection thresholds strictly on VisDrone val and freezing them for test-dev recovers tiny crowded targets while UC-CMC locks identities. Watch this dense aerial sequence: TrackTrack reaches 51.4 HOTA and 65.3 IDF1, BoT-SORT hits 51.0 HOTA and 47.5 MOTA, and pure-motion ByteTrack achieves 49.7 HOTA with only 447 switches.
+===
+Auditing ten aerial trackers from 2022 to 2026 shows detectors and toolkits outweigh tracker design. Under strict official TrackEval rules, all three calibrated UC-CMC models surpass every published VisDrone HOTA baseline.
+===
+Side-by-side footage makes the benchmark gap visual. Typical UAVDT sequences like M0203 glide smoothly, whereas VisDrone experiences nine times more high-relative-dose frames. Only rare UAVDT clips like M0602—pairing 12-pixel vehicles with 19-pixel jerks—gain up to 5 HOTA points. By class, cars gain 5.21 HOTA and buses cut identity switches by 96 percent.
+===
+Dropping frames multiplies inter-frame shift, expanding paired gains up to 6.9 HOTA at stride four. All working two- and four-DOF estimators agree within 0.6 HOTA despite 160-fold speed differences, while BoxMOT SIFT silently fails.
+===
+How a warp updates the Kalman box state can matter more than how it is estimated. Watch Hybrid-SORT on these maneuvers: a one-part-in-a-million non-similarity perturbation triggers BoxMOT's four-corner AABB update, corrupting area-aspect covariance and collapsing HOTA by 22.9 points from 46.4 to 23.5. Frobenius exact-similarity projection prevents this collapse completely, while foreground masking proves unnecessary.
+===
+Rotation noise testing proves compensation needs sub-degree accuracy. Tables 20 through 22 further show that weak detectors, ReID embeddings, buffered IoU, Q-inflation, and retuning cannot replace state-space warping.
+===
+To isolate camera ego-motion with known ground-truth warps, we sweep a virtual viewport across calm VisDrone footage up to level L4 at 34.8 pixels and one degree per frame. Watch the four-way comparison: uncompensated tracking collapses from 44.6 to 8.1 HOTA with over 3,300 switches, and 2-DOF phase correlation drifts at image edges under roll, while exact similarity and frozen UC-CMC stay within 0.27 and 0.13 HOTA of the Oracle ceiling.
+===
+At low frame rate stride eight, RANSAC rejects four percent of fast-motion frames, causing standard sparse optical flow to return identity and fracture tracks. Watch UC-CMC in action: automatic phase-correlation fallback and cyan radial gates rescue broken tracks, lifting all eight IoU trackers by 0.80 to 1.50 HOTA default and up to 1.68 calibrated.
+===
+Under two degrees per frame of warp rotation noise, compare uniform 24.4-pixel constant gating in the middle with UC-CMC's quadratic lever-arm gate on the right. Keeping gates tight near the inlier centroid and wider toward image corners recovers up to 8.9 HOTA points on BoostTrack and significantly outperforms the matched constant gate on every single sequence for ByteTrack and BoostTrack.
+===
+Figure 10 unifies all three motion regimes visually, while single-thread CPU profiling confirms full UC-CMC adds under 0.45 milliseconds per frame end to end.
+===
+Controlled 6-DOF Mid-Air flights show motion degrades SAM2 segmentation, while pixel-domain warping fails from resampling shift, confirming compensation belongs in state space. Semantic masking removes one-third of inliers and hurts rotation accuracy.
+===
+Finally, watch our reconstructed VGGT-1B 3D camera trajectories alongside Mid-Air and depth-based view-synthesis comparisons. We release calibrated 3D poses for all 80 VisDrone-VID sequences—5,038 views—validated against Mid-Air ground truth at 0.16 to 0.43 degrees median relative-rotation error, while warning against a double-normalization bug.
+===
+Together, 23 tables, 12 figures, and 9 live sequences form one causal chain from pose-free measurement to uncertainty-calibrated compensation.
+===
+In practice: use 4-DOF similarity warps with Frobenius projection, skip foreground masking on typical aerial views, and wrap estimators in UC-CMC. Code and 80-sequence 3D poses are available on GitHub. Thank you.

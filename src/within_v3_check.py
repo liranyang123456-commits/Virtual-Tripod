@@ -8,11 +8,17 @@ data; partial correlation controls for the frame trend.
 """
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 
-R = json.load(open(sys.argv[1] if len(sys.argv) > 1
-                   else "figdata/expA_results_v3.json"))
+_ROOT = Path(__file__).resolve().parent.parent
+_DEFAULT_EXPA = (
+    _ROOT / "figdata" / "expA_results_v3.json"
+    if (_ROOT / "figdata" / "expA_results_v3.json").exists()
+    else _ROOT / "results" / "expA_results_v3.json"
+)
+R = json.load(open(sys.argv[1] if len(sys.argv) > 1 else _DEFAULT_EXPA, encoding="utf-8"))
 
 valid = [r for r in R
          if np.isfinite(np.asarray(r["ious"], float)).sum() >= 10]

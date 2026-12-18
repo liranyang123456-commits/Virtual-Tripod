@@ -7,7 +7,7 @@ VisDrone: all object categories 1-10 (pedestrian ... motor; 0 = ignored
 region and 11 = others are excluded); UAVDT-M: all rows of *_gt_whole.txt
 if present, else *_gt.txt (vehicles).
 
-Run on 30599 after `. ./env_30599.sh`:
+Run after `. ./env.sh`:
   python object_area.py > /data/ego_uav/bench_runs/object_area.json
 """
 import glob

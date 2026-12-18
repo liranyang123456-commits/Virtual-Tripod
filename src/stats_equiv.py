@@ -14,8 +14,13 @@ import os
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIG = os.path.join(ROOT, "figdata", "v3")
-TAB = os.path.join(ROOT, "paper", "tables")
+FIG = (os.path.join(ROOT, "figdata", "v3")
+       if os.path.isdir(os.path.join(ROOT, "figdata", "v3"))
+       else os.path.join(ROOT, "results"))
+TAB = (os.path.join(ROOT, "paper", "tables")
+       if os.path.isdir(os.path.join(ROOT, "paper", "tables"))
+       else os.path.join(ROOT, "paper_tables"))
+os.makedirs(TAB, exist_ok=True)
 TRACKERS = ["bytetrack", "ocsort", "botsort", "deepocsort", "hybridsort",
             "boosttrack"]
 EXT_TRACKERS = ["strongsort", "occluboost", "tracktrack"]
@@ -178,7 +183,8 @@ def main():
     for t, ph in zip(all9, ph9):
         res["trackers"]["vd"][t]["p_holm_9"] = ph
     res["pooled"] = pooled_regression(sota, rel)
-    json.dump(res, open(os.path.join(FIG, "stats_equiv.json"), "w"), indent=1)
+    with open(os.path.join(FIG, "stats_equiv.json"), "w", encoding="utf-8", newline="\n") as _jf:
+        json.dump(res, _jf, indent=1)
 
     def fmt(x):
         return f"{x:+.2f}".replace("-", "$-$")

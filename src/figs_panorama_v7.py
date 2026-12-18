@@ -24,7 +24,8 @@ from figs_v3 import DATA, INK, INK2, MM, OUT, W_FULL, panel_letter
 
 ROOT = Path(__file__).resolve().parent.parent
 UC_DIR = DATA / "uccmc_td"
-TAB = ROOT / "paper" / "tables"
+TAB = ROOT / "paper" / "tables" if (ROOT / "paper" / "tables").exists() else ROOT / "paper_tables"
+TAB.mkdir(parents=True, exist_ok=True)
 
 CORE_ORDER = ["bytetrack", "ocsort", "botsort", "deepocsort", "hybridsort", "boosttrack"]
 EXT_ORDER = ["strongsort", "occluboost", "tracktrack"]

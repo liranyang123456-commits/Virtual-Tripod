@@ -20,11 +20,38 @@ uses exactly the matching of the headline MOTA.
 """
 import os
 import sys
+from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, os.environ.get("TRACKEVAL", "/data/work/TrackEval"))
-from trackeval.metrics import CLEAR, HOTA, Identity  # noqa: E402
+# Upstream TrackEval references deprecated NumPy 1.x aliases removed in NumPy 2.0.
+if int(np.__version__.split(".")[0]) >= 2:
+    for _alias, _builtin in (("float", float), ("int", int), ("bool", bool),
+                             ("object", object), ("str", str)):
+        if _alias not in np.__dict__:
+            setattr(np, _alias, _builtin)
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+for _cand in (
+    os.environ.get("TRACKEVAL", ""),
+    str(_REPO_ROOT / "TrackEval"),
+    str(_REPO_ROOT.parent / "TrackEval"),
+    str(_REPO_ROOT.parent / "upstream" / "TrackEval"),
+    str(Path.cwd() / "TrackEval"),
+    "/data/work/TrackEval",
+):
+    if _cand and os.path.isdir(os.path.join(_cand, "trackeval")):
+        if _cand not in sys.path:
+            sys.path.insert(0, _cand)
+        break
+
+try:
+    from trackeval.metrics import CLEAR, HOTA, Identity  # noqa: E402
+except ModuleNotFoundError as _exc:
+    raise ModuleNotFoundError(
+        "TrackEval not found. Clone https://github.com/JonathonLuiten/TrackEval "
+        "into ./TrackEval or set TRACKEVAL=/path/to/TrackEval."
+    ) from _exc
 from scipy.optimize import linear_sum_assignment  # noqa: E402
 
 VISDRONE_EVAL = {1: "pedestrian", 4: "car", 5: "van", 6: "truck", 9: "bus"}

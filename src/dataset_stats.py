@@ -3,7 +3,7 @@
 table: sequences, frames, annotated boxes of the evaluated classes,
 identities, frame sizes and median object size sqrt(w*h).
 
-Run on 30599 after `. ./env_30599.sh`:
+Run after `. ./env.sh`:
   python dataset_stats.py > /data/ego_uav/bench_runs/dataset_stats.json
 """
 import json

@@ -55,7 +55,7 @@ Sequence & Dyn.\ ratio & Full & Gated \\
 \bottomrule
 \end{{tabular}}
 """
-    Path(out).write_text(tex)
+    Path(out).write_text(tex, encoding="utf-8", newline="\n")
     full, gated, dyn = map(np.asarray, (full, gated, dyn))
     rel = (gated - full) / np.maximum(full, 1e-9)
     p = wilcoxon(gated - full).pvalue if (gated != full).any() else 1.0
@@ -71,15 +71,25 @@ Sequence & Dyn.\ ratio & Full & Gated \\
 
 
 def main():
+    root = Path(__file__).resolve().parent.parent
+    d_val = (root / "results_e2_v2" / "expE2_val_v2poses.json"
+             if (root / "results_e2_v2" / "expE2_val_v2poses.json").exists()
+             else root / "results" / "expE2_val_v2poses.json")
+    d_td = (root / "results_e2_v2" / "expE2_testdev_v2poses.json"
+            if (root / "results_e2_v2" / "expE2_testdev_v2poses.json").exists()
+            else root / "results" / "expE2_testdev_v2poses.json")
+    d_out = (root / "paper" / "tables"
+             if (root / "paper" / "tables").exists()
+             else root / "paper_tables")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--val", required=True)
-    ap.add_argument("--testdev", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--val", default=str(d_val))
+    ap.add_argument("--testdev", default=str(d_td))
+    ap.add_argument("--out", default=str(d_out))
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    table(json.load(open(a.val)), out / "tab_e2_val.tex", "val")
-    table(json.load(open(a.testdev)), out / "tab_e2_testdev.tex", "test-dev")
+    table(json.load(open(a.val, encoding="utf-8")), out / "tab_e2_val.tex", "val")
+    table(json.load(open(a.testdev, encoding="utf-8")), out / "tab_e2_testdev.tex", "test-dev")
 
 
 if __name__ == "__main__":

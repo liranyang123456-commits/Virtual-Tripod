@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures of draft v0.3 (standard-protocol tracking results).
 
-Data: figdata/v3/*.json, copied from the 30599 run directories
+Data: results/*.json (or figdata/v3/*.json), copied from the run directories
 (bench_analyze.py, dump_dose.py outputs). Style follows
 figs_publication.py (Times, no top/right spines, recessive grid, frameless
 legend) and the dataviz palette (slot 1 blue, 2 orange, 3 aqua; validated
@@ -22,8 +22,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "figdata" / "v3"
-OUT = ROOT / "paper" / "figs"
+DATA = ROOT / "figdata" / "v3" if (ROOT / "figdata" / "v3").exists() else ROOT / "results"
+TAB = ROOT / "paper" / "tables" if (ROOT / "paper" / "tables").exists() else ROOT / "paper_tables"
+OUT = ROOT / "paper" / "figs" if (ROOT / "paper").exists() else ROOT / "figs"
+OUT.mkdir(parents=True, exist_ok=True)
 
 INK = "#1A1A1A"
 INK2 = "#666666"
