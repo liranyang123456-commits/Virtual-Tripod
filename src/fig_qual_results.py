@@ -3,7 +3,7 @@
 
 100% real VisDrone frames and actual ByteTrack outputs across three physical regimes:
   Row (a): Full-rate high ego-motion maneuver (k=1, uav0000297_00000_v, f124, 27.5 px/frame)
-           No CMC vs. SOF CMC (sim.) vs. UC-CMC (ours)
+           No CMC vs. SOF CMC (sim.) vs. UC-CMC
   Row (b): Low frame rate SOF failure & lever-arm gating (k=8, uav0000077_00720_v, step 55, SOF REJECTED)
            No CMC vs. SOF (silent identity fallback) vs. UC-CMC (PC fallback + Eq. (12) gate)
   Row (c): Virtual-camera causal injection L4 (uav0000073_04464_v, f23, 12.0 px + 2.4 deg roll)
@@ -294,7 +294,7 @@ def main():
                badge_tl=("0 switches (kept)", S.BLUE),
                badge_br=("aligned priors", "#1E293B"), accent_border=S.BLUE, max_trail=4)
     draw_panel(axes[0][2], im_a, crop_a, show_a, ma_uc[0], ma_uc[1], ca["p_uc"], bt_a, ca["W_sof"],
-               gt_t=ca["gt_t"], title=r"UC-CMC (ours, $\gamma{=}2$)",
+               gt_t=ca["gt_t"], title=r"UC-CMC ($\gamma{=}2$)",
                badge_tl=("0 switches (lossless)", S.TEAL),
                badge_br=("dose 27.5 px/frame", "#0F172A"), accent_border=S.TEAL, max_trail=4)
 

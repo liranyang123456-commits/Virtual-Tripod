@@ -9,7 +9,7 @@ Layout (5 panels a-e, restrained light academic palette, strictly orthogonal con
         car, static inlier centroid pivot p_bar, and radial calibrated UC-CMC uncertainty gates.
     (b) Real VisDrone2019-MOT f138 (No CMC): 15.8 px shift drives every prior onto a
         neighboring car, producing 17 ID switches in one frame.
-    (c) Real VisDrone2019-MOT f138 (Virtual Tripod + UC-CMC, Ours): Frobenius exact-similarity
+    (c) Real VisDrone2019-MOT f138 (Virtual Tripod + UC-CMC): Frobenius exact-similarity
         alignment + UC-CMC restores zero-switch tracking (0 IDSW, all identities kept).
   Bottom row:
     (d) Shared Failure Mechanism Across Benchmarks (30x-38x IDSW surge vs relative dose).
@@ -520,7 +520,7 @@ def main():
     )
     draw_real_panel(
         ax_c, im, meta, "sof", show, X1, X2, Y1, Y2,
-        "Virtual Tripod + UC-CMC (Ours)", "0 IDSW (all kept)", TEAL,
+        "Virtual Tripod + UC-CMC", "0 IDSW (all kept)", TEAL,
         "exact sim. + UC-CMC | dashed: warped prior",
         extra_gate_px=3.0,
     )

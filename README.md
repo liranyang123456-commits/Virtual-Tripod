@@ -76,7 +76,8 @@ python src/bench_project_sim.py --dataset visdrone --split test-dev \
 # Repeat step 2 for `--dataset uavdt --split test --det-tag v11l_1024 --out runs/uavdt_test_v11l`
 
 # 3. UC-CMC, zero-leakage validation-calibrated SOTA, controls, and virtual-camera Oracle
-python src/uccmc_prep.py --dataset visdrone --det-tag v11l_1280
+python src/uccmc_prep.py --dataset visdrone --split val --det-tag v11l_1280 --calibrate
+python src/uccmc_prep.py --dataset visdrone --split test-dev --det-tag v11l_1280
 python src/bench_ext_sota.py --det-tag v11l_1280 --out results/ext_sota_report.json
 python src/bench_val_calibrated_sota.py --det-tag v11l_1280 --out results/val_calibrated_sota_report.json
 python src/bench_qscale.py --det-tag v11l_1280 --out results/qscale_tuning_report.json

@@ -403,7 +403,7 @@ def make_fig_uccmc():
         ax2.annotate(nm, xy=(2.05, yv), xytext=(2.22, yd), fontsize=5.7, fontweight="bold",
                      color=col, ha="left", va="center", annotation_clip=False,
                      arrowprops=dict(arrowstyle="-", color=col, lw=0.55, alpha=0.65) if abs(yd - yv) > 0.25 else None)
-    ax2.plot([], [], color=S.NAVY, lw=1.5, ls="-", label="UC-CMC (Prop. 4)")
+    ax2.plot([], [], color=S.NAVY, lw=1.5, ls="-", label="UC-CMC (Eq. 12)")
     ax2.plot([], [], color=S.NAVY, lw=1.05, ls="--", label="Matched const. gate")
     ax2.plot([], [], color=S.NAVY, lw=0.95, ls=":", label="SOF + noise")
     ax2.legend(loc="lower left", fontsize=5.4, handlelength=1.75, labelspacing=0.24,
