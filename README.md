@@ -2,7 +2,7 @@
 
 Official code, evaluation harness, experimental JSON results, figure/table generators, and validated 3D camera poses for the IJCV manuscript:
 
-> **Ranyang Li\*** (`lry@haut.edu.cn`, Corresponding author), Nan Wei, Zhipeng Lin, Xiaodong Guo, Wufeng Liu, and Chao Fan. *Virtual Tripod: Causal Measurement and Uncertainty-Calibrated Ego-Motion Compensation for Aerial Multi-Object Tracking.* Submitted to the *International Journal of Computer Vision* (IJCV).
+> **Ranyang Li\*** (`lry@haut.edu.cn`, Corresponding author), Wufeng Liu, and Chao Fan. *Virtual Tripod: Causal Measurement and Uncertainty-Calibrated Ego-Motion Compensation for Aerial Multi-Object Tracking.* Submitted to the *International Journal of Computer Vision* (IJCV).
 
 Repository: <https://github.com/liranyang123456-commits/Virtual-Tripod>
 
@@ -132,7 +132,7 @@ The manuscript is self-contained: there is no appendix and no supplementary file
 ```bibtex
 @article{li2026virtualtripod,
   title   = {Virtual Tripod: Causal Measurement and Uncertainty-Calibrated Ego-Motion Compensation for Aerial Multi-Object Tracking},
-  author  = {Li, Ranyang and Wei, Nan and Lin, Zhipeng and Guo, Xiaodong and Liu, Wufeng and Fan, Chao},
+  author  = {Li, Ranyang and Liu, Wufeng and Fan, Chao},
   journal = {International Journal of Computer Vision (submitted)},
   year    = {2026},
   url     = {https://github.com/liranyang123456-commits/Virtual-Tripod}

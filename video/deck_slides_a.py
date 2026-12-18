@@ -36,10 +36,10 @@ def build_part_a(prs, total: int = 22):
                    "Open codebase, cached TrackEval harness, and validated VGGT-1B 3D poses for all 80 VisDrone-VID sequences (5,038 views): github.com/liranyang123456-commits/Virtual-Tripod",
                ], bsize=12.8)
     H.add_text(s, Inches(0.65), Inches(6.08), Inches(12.0), Inches(0.42),
-               "Ranyang Li* (Corresponding Author: lry@haut.edu.cn), Nan Wei, Zhipeng Lin, Xiaodong Guo, Wufeng Liu, and Chao Fan",
+               "Ranyang Li* (Corresponding Author: lry@haut.edu.cn), Wufeng Liu, and Chao Fan",
                size=15.5, color=H.NAVY, bold=True)
     H.add_text(s, Inches(0.65), Inches(6.50), Inches(12.0), Inches(0.50),
-               "Henan University of Technology  ·  Henan Provincial People's Hospital  ·  Beihang University",
+               "School of Artificial Intelligence and Big Data, Henan University of Technology, Zhengzhou, China",
                size=13.2, color=H.MUTED)
 
     # Slide 2: Live Dynamic Sequence 1 (Full-rate rapid camera turns)
