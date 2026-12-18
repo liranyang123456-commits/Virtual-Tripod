@@ -502,7 +502,7 @@ def make_uccmc_9trackers():
         dy_map = {"bytetrack": 0.4, "botsort": 0.3, "boosttrack": -0.4}
         ax2.text(2.12, y_un[-1] + dy_map[tr], NAME[tr], color=col,
                  fontsize=5.9, ha="left", va="center", fontweight="bold")
-    ax2.plot([], [], color=INK, lw=1.4, ls="-", label="UC-CMC (Prop. 4)")
+    ax2.plot([], [], color=INK, lw=1.4, ls="-", label="UC-CMC (Eq. 12)")
     ax2.plot([], [], color=INK, lw=1.0, ls="--", label="Matched const. gate")
     ax2.plot([], [], color=INK, lw=0.9, ls=":", label="SOF + noise")
     ax2.legend(loc="lower left", fontsize=5.6, handlelength=1.75,

@@ -5,7 +5,7 @@
   Row (a): Full-rate high ego-motion maneuver (k=1, uav0000297_00000_v, f124, 27.5 px/frame)
            No CMC vs. SOF CMC (sim.) vs. UC-CMC (ours)
   Row (b): Low frame rate SOF failure & lever-arm gating (k=8, uav0000077_00720_v, step 55, SOF REJECTED)
-           No CMC vs. SOF (silent identity fallback) vs. UC-CMC (PC fallback + Prop. 4 gate)
+           No CMC vs. SOF (silent identity fallback) vs. UC-CMC (PC fallback + Eq. (12) gate)
   Row (c): Virtual-camera causal injection L4 (uav0000073_04464_v, f23, 12.0 px + 2.4 deg roll)
            No CMC vs. 2-DOF Phase Correlation vs. UC-CMC (matching Oracle ceiling)
 """
@@ -225,7 +225,7 @@ def main():
     crop_a = compute_crop(boxes_a, int(ca["W"]), int(ca["H"]), aspect=1.62, pad=75.0)
     print("Case A show:", show_a, "crop:", crop_a)
 
-    # ---- Load Case B (k=8 SOF failure fallback & Prop. 4 gate) ----
+    # ---- Load Case B (k=8 SOF failure fallback & Eq. (12) gate) ----
     cb = np.load(VIS / "caseB_uav0000077_00720_v.npz")
     im_b = cv2.cvtColor(cv2.imread(str(VIS / f"caseB_uav0000077_00720_v_t{int(cb['bt'])}.jpg")), cv2.COLOR_BGR2RGB)
     bt_b = int(cb["bt"])
@@ -278,7 +278,7 @@ def main():
         patches.Patch(fc="#38BDF8", ec=S.BLUE, lw=0.8, label="ID kept (SOF / PC)"),
         patches.Patch(fc="#2DD4BF", ec=S.TEAL, lw=0.8, label="ID kept (UC-CMC)"),
         patches.Patch(fc="#FB7185", ec=S.VERM, lw=0.8, label="ID switch / lost"),
-        patches.Patch(fc="#CCFBF1", ec=S.TEAL, lw=0.9, ls=":", label=r"Prop. 4 gate ($+2\sqrt{v}$)"),
+        patches.Patch(fc="#CCFBF1", ec=S.TEAL, lw=0.9, ls=":", label=r"Eq. (12) gate ($+2\sqrt{v}$)"),
     ]
     fig.legend(handles=leg_handles, loc="upper center", ncol=5, fontsize=5.45,
                bbox_to_anchor=(0.524, 0.950), frameon=True, facecolor="#F8FAFC",
@@ -309,7 +309,7 @@ def main():
                badge_br=("6 tracks broken", "#7C2D12"), accent_border=S.AMBER, max_trail=2)
     draw_panel(axes[1][2], im_b, crop_b, show_b, mb_uc[0], mb_uc[1], cb["p_uc"], bt_b, cb["W_ucf"],
                gt_t=cb["gt_t"], gate_std_fn=std_b,
-               title="UC-CMC (PC fallback + Prop. 4 gate)",
+               title="UC-CMC (PC fallback + Eq. (12) gate)",
                badge_tl=(f"HOTA {100*float(cb['hota_uc']):.1f}% (+4.3) | {int(cb['idsw_uc'])} IDSW", S.TEAL),
                badge_br=("6/6 tracks preserved", "#064E3B"), accent_border=S.TEAL, max_trail=2)
 
