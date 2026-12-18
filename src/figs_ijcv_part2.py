@@ -164,8 +164,8 @@ def make_fig_sota():
     leg = fig.legend(h, lab, loc="upper center", ncol=5, fontsize=5.7,
                      bbox_to_anchor=(0.555, 0.532), handletextpad=0.30, columnspacing=0.95,
                      frameon=True, facecolor="#F8FAFC", edgecolor=S.BORDER,
-                     title="Open marker: no CMC   |   Filled marker: exact-similarity SOF CMC   (arrow = effect of CMC)",
-                     title_fontsize=5.8)
+                     title="Open marker: No CMC (baseline)   |   Filled marker: + SOF Exact-Sim. Proj. (Eq. 11, Ours)",
+                     title_fontsize=5.75)
     leg.get_frame().set_linewidth(0.55)
 
     # (c) VisDrone per-sequence dHOTA
@@ -274,9 +274,9 @@ def make_fig_valcal_sota():
             ax1.axhspan(yi - 0.45, yi + 0.45, color="#F8FAFC", zorder=0)
         ax1.plot([h_off[i], h_uc[i]], [yi, yi], color=S.BLUE, lw=2.0, alpha=0.82, zorder=2)
         ax1.scatter([h_off[i]], [yi], s=26, facecolors="white", edgecolors=S.VERM, lw=1.2, zorder=4,
-                    label="No CMC" if i == 0 else None)
+                    label="No CMC (baseline)" if i == 0 else None)
         ax1.scatter([h_uc[i]], [yi], s=32, color=S.TEAL, edgecolors="white", lw=0.5, zorder=5,
-                    label="+ UC-CMC (frozen)" if i == 0 else None)
+                    label="+ UC-CMC (Ours, frozen)" if i == 0 else None)
         ax1.text(h_uc[i] + 0.35, yi, f"{h_uc[i]:.1f}", fontsize=5.6, fontweight="bold",
                  color=S.NAVY, va="center", ha="left")
         ax1.text(h_off[i] - 0.35, yi, f"{h_off[i]:.1f}", fontsize=5.2,
@@ -307,11 +307,11 @@ def make_fig_valcal_sota():
     ax2.set_xlim(0.0, 2.30)
     ax2.set_ylim(-0.6, len(items) - 0.35)
     ax2.set_xlabel(r"Mean seq. $\Delta$HOTA (pts, k=8)")
-    ax2.set_title("UC-CMC vs. SOF at low FPS", fontsize=6.9, color=S.NAVY, pad=3)
+    ax2.set_title("UC-CMC (Ours) vs. SOF (k=8)", fontsize=6.7, color=S.NAVY, pad=3)
     ax2.text(2.24, 2.0, "9/9 significant\n(*p ≤ 0.035;\nIoU: p ≤ 0.0013)", fontsize=4.9, color="#0A664F",
              fontweight="bold", ha="right", va="center", linespacing=1.18,
              bbox=dict(boxstyle="round,pad=0.22", fc=S.TEAL_BG, ec=S.TEAL, lw=0.5))
-    S.panel_letter(ax2, "b", dx=-0.08, dy=1.04)
+    S.panel_letter(ax2, "b", dx=-0.12, dy=1.04)
 
     fig.savefig(OUT / "fig_valcal_sota.png")
     plt.close(fig)
@@ -365,7 +365,7 @@ def make_fig_uccmc():
     ax1.set_xticklabels(["1\n(1.2 px)", "2\n(2.5 px)", "4\n(4.0 px)", "8\n(7.9 px)"], fontsize=6.0)
     ax1.minorticks_off()
     ax1.set_xlabel("Subsampling stride $k$ (median seq. dose)")
-    ax1.set_ylabel(r"Mean seq. $\Delta$HOTA: UC-CMC $-$ SOF (pts)")
+    ax1.set_ylabel(r"Mean seq. $\Delta$HOTA: UC-CMC (Ours) $-$ SOF (pts)")
     ax1.set_ylim(-0.22, 1.92)
     ax1.set_xlim(0.84, 9.6)
     ax1.legend(loc="upper left", ncol=2, fontsize=4.8, handlelength=1.45,
@@ -403,7 +403,7 @@ def make_fig_uccmc():
         ax2.annotate(nm, xy=(2.05, yv), xytext=(2.22, yd), fontsize=5.7, fontweight="bold",
                      color=col, ha="left", va="center", annotation_clip=False,
                      arrowprops=dict(arrowstyle="-", color=col, lw=0.55, alpha=0.65) if abs(yd - yv) > 0.25 else None)
-    ax2.plot([], [], color=S.NAVY, lw=1.5, ls="-", label="UC-CMC (Eq. 12)")
+    ax2.plot([], [], color=S.NAVY, lw=1.5, ls="-", label="UC-CMC (Ours, Eq. 12)")
     ax2.plot([], [], color=S.NAVY, lw=1.05, ls="--", label="Matched const. gate")
     ax2.plot([], [], color=S.NAVY, lw=0.95, ls=":", label="SOF + noise")
     ax2.legend(loc="lower left", fontsize=5.4, handlelength=1.75, labelspacing=0.24,
@@ -433,11 +433,11 @@ def make_fig_canvas_oracle():
     shifts = [rep["levels"][l]["diag_median"]["oracle_shift_med_px"] for l in lvls]
     x = np.arange(len(lvls))
     arm_style = [
-        ("oracle", "Oracle CMC",  S.NAVY, "--", "*", 5.4),
-        ("uc_fcb", "UC-CMC",      S.TEAL, "-",  "^", 3.9),
-        ("sof",    "SOF (sim.)",  S.BLUE, "-",  "s", 3.5),
-        ("pc",     "Phase corr.", S.AMBER, "-.", "D", 3.3),
-        ("off",    "No CMC",      S.VERM, "-",  "o", 3.7),
+        ("oracle", "Oracle CMC",          S.NAVY, "--", "*", 5.4),
+        ("uc_fcb", "UC-CMC (Ours)",       S.TEAL, "-",  "^", 3.9),
+        ("sof",    "SOF + sim. (Ours)",   S.BLUE, "-",  "s", 3.5),
+        ("pc",     "Phase corr. (Ours)",  S.AMBER, "-.", "D", 3.3),
+        ("off",    "No CMC (baseline)",   S.VERM, "-",  "o", 3.7),
     ]
 
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(W_FULL, 52 * MM),
@@ -459,7 +459,7 @@ def make_fig_canvas_oracle():
         ax.set_ylim(2.0, 49.0)
         if pl == "a":
             ax.set_ylabel("HOTA (%)")
-            ax.annotate("UC-CMC within\n0.13 pts of Oracle", xy=(4, 40.7), xytext=(1.05, 11.5),
+            ax.annotate("UC-CMC (Ours) within\n0.13 pts of Oracle", xy=(4, 40.7), xytext=(1.08, 11.5),
                         fontsize=5.0, fontweight="bold", color="#0A664F", ha="center",
                         bbox=dict(boxstyle="round,pad=0.20", fc=S.TEAL_BG, ec=S.TEAL, lw=0.5),
                         arrowprops=dict(arrowstyle="-|>", color=S.TEAL, lw=0.75, connectionstyle="arc3,rad=0.22"))
@@ -483,9 +483,9 @@ def make_fig_canvas_oracle():
     S.panel_letter(ax3, "c", dx=-0.24, dy=1.05)
 
     h, lab = ax1.get_legend_handles_labels()
-    leg = fig.legend(h, lab, loc="upper center", ncol=5, fontsize=5.6,
-                     bbox_to_anchor=(0.52, 0.995), handlelength=1.65, columnspacing=0.95,
-                     handletextpad=0.35, frameon=True, facecolor="#F8FAFC", edgecolor=S.BORDER)
+    leg = fig.legend(h, lab, loc="upper center", ncol=5, fontsize=5.35,
+                     bbox_to_anchor=(0.52, 0.995), handlelength=1.55, columnspacing=0.72,
+                     handletextpad=0.30, frameon=True, facecolor="#F8FAFC", edgecolor=S.BORDER)
     leg.get_frame().set_linewidth(0.55)
 
     fig.savefig(OUT / "fig_canvas_oracle.png")

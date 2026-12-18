@@ -276,9 +276,9 @@ def main():
     leg_handles = [
         Line2D([0], [0], color="#475569", lw=1.1, ls="--", label="Warped prior (t−1→t)"),
         patches.Patch(fc="#38BDF8", ec=S.BLUE, lw=0.8, label="ID kept (SOF / PC)"),
-        patches.Patch(fc="#2DD4BF", ec=S.TEAL, lw=0.8, label="ID kept (UC-CMC)"),
+        patches.Patch(fc="#2DD4BF", ec=S.TEAL, lw=0.8, label="ID kept (UC-CMC, Ours)"),
         patches.Patch(fc="#FB7185", ec=S.VERM, lw=0.8, label="ID switch / lost"),
-        patches.Patch(fc="#CCFBF1", ec=S.TEAL, lw=0.9, ls=":", label=r"Eq. (12) gate ($+2\sqrt{v}$)"),
+        patches.Patch(fc="#CCFBF1", ec=S.TEAL, lw=0.9, ls=":", label=r"Eq. (12) gate (Ours, $+2\sqrt{v}$)"),
     ]
     fig.legend(handles=leg_handles, loc="upper center", ncol=5, fontsize=5.45,
                bbox_to_anchor=(0.524, 0.950), frameon=True, facecolor="#F8FAFC",
@@ -290,11 +290,11 @@ def main():
                badge_tl=("Frame: 5 ID switches", S.VERM),
                badge_br=("prior misaligned", "#1E293B"), accent_border=S.VERM, max_trail=4)
     draw_panel(axes[0][1], im_a, crop_a, show_a, ma_sof[0], ma_sof[1], ca["p_sof"], bt_a, ca["W_sof"],
-               gt_t=ca["gt_t"], title="SOF CMC (exact similarity)",
+               gt_t=ca["gt_t"], title="SOF + Sim. Proj. (Ours)",
                badge_tl=("0 switches (kept)", S.BLUE),
                badge_br=("aligned priors", "#1E293B"), accent_border=S.BLUE, max_trail=4)
     draw_panel(axes[0][2], im_a, crop_a, show_a, ma_uc[0], ma_uc[1], ca["p_uc"], bt_a, ca["W_sof"],
-               gt_t=ca["gt_t"], title=r"UC-CMC ($\gamma{=}2$)",
+               gt_t=ca["gt_t"], title=r"UC-CMC (Ours, $\gamma{=}2$)",
                badge_tl=("0 switches (lossless)", S.TEAL),
                badge_br=("dose 27.5 px/frame", "#0F172A"), accent_border=S.TEAL, max_trail=4)
 
@@ -309,7 +309,7 @@ def main():
                badge_br=("6 tracks broken", "#7C2D12"), accent_border=S.AMBER, max_trail=2)
     draw_panel(axes[1][2], im_b, crop_b, show_b, mb_uc[0], mb_uc[1], cb["p_uc"], bt_b, cb["W_ucf"],
                gt_t=cb["gt_t"], gate_std_fn=std_b,
-               title="UC-CMC (PC fallback + Eq. (12) gate)",
+               title="UC-CMC (Ours: PC fallback + Eq. 12)",
                badge_tl=(f"HOTA {100*float(cb['hota_uc']):.1f}% (+4.3) | {int(cb['idsw_uc'])} IDSW", S.TEAL),
                badge_br=("6/6 tracks preserved", "#064E3B"), accent_border=S.TEAL, max_trail=2)
 
@@ -319,11 +319,11 @@ def main():
                badge_tl=(f"HOTA {100*float(cc['hota_off']):.1f}% | {int(cc['idsw_off'])} IDSW", S.VERM),
                badge_br=("total collapse", "#1E293B"), accent_border=S.VERM, max_trail=3)
     draw_panel(axes[2][1], im_c, crop_c, show_c, mc_pc[0], mc_pc[1], cc["p_pc"], bt_c, cc["W_pc"],
-               gt_t=cc["gt_t"], title="2-DOF Phase Correlation (no roll)",
+               gt_t=cc["gt_t"], title="2-DOF Phase Corr. (Ours, no roll)",
                badge_tl=(f"HOTA {100*float(cc['hota_pc']):.1f}% | {int(cc['idsw_pc'])} IDSW", S.AMBER),
                badge_br=("roll drift at periphery", "#7C2D12"), accent_border=S.AMBER, max_trail=3)
     draw_panel(axes[2][2], im_c, crop_c, show_c, mc_uc[0], mc_uc[1], cc["p_uc"], bt_c, cc["W_uc"],
-               gt_t=cc["gt_t"], title="UC-CMC (matches Oracle 29.5%)",
+               gt_t=cc["gt_t"], title="UC-CMC (Ours, matches Oracle 29.5%)",
                badge_tl=(f"HOTA {100*float(cc['hota_uc']):.1f}% | {int(cc['idsw_uc'])} IDSW", S.TEAL),
                badge_br=(f"Oracle: {100*float(cc['hota_orc']):.1f}% / {int(cc['idsw_orc'])} IDSW", "#064E3B"),
                accent_border=S.TEAL, max_trail=3)

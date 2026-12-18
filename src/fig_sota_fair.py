@@ -80,19 +80,19 @@ def main():
                  arrowprops=dict(arrowstyle="-|>", color=S.TEAL, lw=1.05, shrinkA=3.2, shrinkB=3.2, mutation_scale=5.2), zorder=5)
 
     ax1.scatter([pts[0][0]], [pts[0][1]], s=26, marker="o", facecolors="white", edgecolors=S.VERM, lw=1.15, zorder=6,
-                label="Ours: shared YOLO11l (no CMC)")
+                label="Baseline: shared YOLO11l (no CMC)")
     ax1.scatter([pts[1][0]], [pts[1][1]], s=28, marker="o", color=S.BLUE, edgecolor="white", lw=0.45, zorder=6,
-                label="Ours: shared YOLO11l + SOF")
+                label="Ours: shared YOLO11l + SOF sim.")
     ax1.scatter([pts[2][0], pts[3][0]], [pts[2][1], pts[3][1]],
                 s=34, marker="^", color=S.TEAL, edgecolor="white", lw=0.45, zorder=7,
                 label="Ours: val-calibrated + UC-CMC")
     ax1.scatter([pts[4][0]], [pts[4][1]], s=66, marker="*", color=S.NAVY, edgecolor="white", lw=0.45, zorder=8)
 
-    ax1.annotate("TrackTrack+R+UC\n(51.4 HOTA, 65.3 IDF1)", xy=pts[4],
-                 xytext=(35.8, 73.2), fontsize=4.85, fontweight="bold", color=S.NAVY, ha="center", va="center",
+    ax1.annotate("TrackTrack+R+UC (Ours)\n(51.4 HOTA, 65.3 IDF1)", xy=pts[4],
+                 xytext=(36.2, 73.2), fontsize=4.8, fontweight="bold", color=S.NAVY, ha="center", va="center",
                  arrowprops=dict(arrowstyle="-|>", color=S.NAVY, lw=0.75, connectionstyle="arc3,rad=-0.15"), zorder=9)
-    ax1.annotate("BoT-SORT+R+UC\n(51.0 HOTA, 47.5 MOTA)", xy=pts[3],
-                 xytext=(57.8, 57.5), fontsize=4.75, fontweight="bold", color=S.TEAL, ha="center", va="center",
+    ax1.annotate("BoT-SORT+R+UC (Ours)\n(51.0 HOTA, 47.5 MOTA)", xy=pts[3],
+                 xytext=(57.8, 57.5), fontsize=4.7, fontweight="bold", color=S.TEAL, ha="center", va="center",
                  arrowprops=dict(arrowstyle="-|>", color=S.TEAL, lw=0.75, connectionstyle="arc3,rad=0.18"), zorder=9)
 
     ax1.set_xlim(23.5, 67.5)
@@ -106,13 +106,13 @@ def main():
 
     # ---- Panel (b): Official HOTA comparison ----
     bars = [
-        ("TrackTrack+R (val)+UC", 100*tt_vc["HOTA"],  S.NAVY),
-        ("BoT-SORT+R (val)+UC",   100*bs_vc["HOTA"],  S.TEAL),
-        ("ByteTrack (val)+UC",    100*bt_vc["HOTA"],  S.TEAL),
-        ("RAMOTS '24 (YOLOv8l)",  48.1,               "#94A3B8"),
-        ("ByteTrack (def.)+SOF",  100*bt_sof["HOTA"], S.BLUE),
-        ("ByteTrack (def., off)", 100*bt_off["HOTA"], S.VERM),
-        ("OMCTrack '24 (v8-s)",   43.3,               "#94A3B8"),
+        ("TrackTrack+R+UC (Ours)", 100*tt_vc["HOTA"],  S.NAVY),
+        ("BoT-SORT+R+UC (Ours)",   100*bs_vc["HOTA"],  S.TEAL),
+        ("ByteTrack+UC (Ours)",    100*bt_vc["HOTA"],  S.TEAL),
+        ("RAMOTS '24 (YOLOv8l)",   48.1,               "#94A3B8"),
+        ("ByteTrack+SOF (Ours)",   100*bt_sof["HOTA"], S.BLUE),
+        ("ByteTrack (no CMC)",     100*bt_off["HOTA"], S.VERM),
+        ("OMCTrack '24 (v8-s)",    43.3,               "#94A3B8"),
     ]
     y = np.arange(len(bars))[::-1]
     vals = [b[1] for b in bars]
@@ -131,7 +131,7 @@ def main():
     ax2.set_xlim(38.0, 54.8)
     ax2.set_ylim(-0.6, len(bars) - 0.35)
     ax2.set_xlabel("VisDrone test-dev HOTA (%)", fontsize=6.4)
-    ax2.set_title("Published HOTA vs. Virtual Tripod", fontsize=6.5, color=S.NAVY, pad=4)
+    ax2.set_title("Published HOTA vs. Virtual Tripod (Ours)", fontsize=6.4, color=S.NAVY, pad=4)
     fig.text(0.585, 0.925, "b", fontsize=9.0, fontweight="bold", color=S.NAVY)
 
     fig.savefig(OUT, dpi=600, bbox_inches="tight", pad_inches=0.025)

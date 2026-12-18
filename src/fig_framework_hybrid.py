@@ -175,7 +175,7 @@ def main():
     #   Box 2C: 0.538..0.654 (cx=0.596)
     # ======================================================================
     add_box(ax, 0.248, 0.546, 0.416, 0.436, fc=TINT_BG, ec=ACCENT, lw=0.85, r=0.012, z=1)
-    ax.text(0.456, 0.954, "Pose-Free Ego-Motion Measurement",
+    ax.text(0.456, 0.954, "Pose-Free Ego-Motion Measurement (Ours)",
             fontsize=6.35, fontweight="bold", color=ACCENT, ha="center", va="center")
 
     # 2A: 2D Phase Correlation
@@ -231,8 +231,8 @@ def main():
     # COLUMN 2 BOTTOM: UNCERTAINTY-CALIBRATED CMC (x: 0.248..0.664, y: 0.018..0.486)
     # ======================================================================
     add_box(ax, 0.248, 0.018, 0.416, 0.468, fc=TINT_BG, ec=ACCENT, lw=0.95, r=0.012, z=1)
-    ax.text(0.456, 0.455, "Uncertainty-Calibrated CMC (UC-CMC, <0.45 ms/frame)",
-            fontsize=6.3, fontweight="bold", color=ACCENT, ha="center", va="center")
+    ax.text(0.456, 0.455, "Uncertainty-Calibrated CMC (UC-CMC, Ours, <0.45 ms/frame)",
+            fontsize=6.2, fontweight="bold", color=ACCENT, ha="center", va="center")
 
     # 2D: Sparse Optical Flow (SOF)
     add_box(ax, 0.258, 0.036, 0.118, 0.382, fc="white", ec=LINE_LIGHT, lw=0.75, r=0.008, z=2)
@@ -245,7 +245,7 @@ def main():
 
     # 2E: Exact Similarity & PC Fallback
     add_box(ax, 0.398, 0.036, 0.118, 0.382, fc=TINT_CARD, ec=ACCENT, lw=0.75, r=0.008, z=2)
-    ax.text(0.457, 0.404, "Exact Similarity\n& PC Fallback", fontsize=5.35, fontweight="bold",
+    ax.text(0.457, 0.404, "Exact Sim. Proj.\n& PC Fallback (Ours)", fontsize=5.2, fontweight="bold",
             color=ACCENT, ha="center", va="top", linespacing=1.12)
     ax_sim = add_inset(fig, 0.406, 0.178, 0.102, 0.134, z=4, ec=LINE_LIGHT, lw=0.55)
     ax_sim.set_facecolor("white")
@@ -264,7 +264,7 @@ def main():
 
     # 2F: Covariance & Lever-Arm Gate
     add_box(ax, 0.538, 0.036, 0.116, 0.382, fc=TINT_CARD, ec=ACCENT, lw=0.75, r=0.008, z=2)
-    ax.text(0.596, 0.404, "Covariance &\nLever-Arm Gate", fontsize=5.35, fontweight="bold",
+    ax.text(0.596, 0.404, "Covariance & Lever-\nArm Gate (Ours)", fontsize=5.2, fontweight="bold",
             color=ACCENT, ha="center", va="top", linespacing=1.12)
     ax_gate = add_inset(fig, 0.545, 0.178, 0.102, 0.134, z=4, ec=LINE_LIGHT, lw=0.55)
     ax_gate.set_facecolor("white")
@@ -309,7 +309,7 @@ def main():
 
     draw_3d_pyramid(ax, 0.728, 0.662, [(0.020, 0.046), (0.020, 0.046), (0.020, 0.046)],
                     gap=0.005, dx=0.005, dy=0.008, z=4)
-    ax.text(0.897, 0.666, "VGGT-1B Pose Net\n80 clips | 5,038 3D views", fontsize=4.8,
+    ax.text(0.897, 0.666, "VGGT-1B 3D Poses (Ours)\n80 clips | 5,038 views", fontsize=4.75,
             color=ACCENT, fontweight="bold", ha="center", va="center", linespacing=1.18)
 
     # 3B: Zero-Leakage 10-Tracker Harness (y: 0.308..0.590)

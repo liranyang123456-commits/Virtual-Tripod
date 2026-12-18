@@ -22,13 +22,13 @@ JitTrack$^{\S}$ & 26 & query-based, n/s & n/r & 38.4 & 53.1 & 46.7 & 68.1 \\
 \midrule
 ByteTrack$^{a}$ & -- & mostly n/s & n/r & 25.1--52.3 & 37.0--68.3 & 41.6--56.1 & 59.1--68.6 \\
 \midrule
-\multicolumn{8}{@{}l}{\emph{This work: shared YOLO11l, official TrackEval rules (UC: frozen UC-CMC)$^{b}$}} \\
-ByteTrack (def., off) & -- & YOLO11l, 1280/1024 & 43.5 & 41.5 & 53.5 & 43.0 & 65.0 \\
-ByteTrack (def.)+SOF & -- & YOLO11l, 1280/1024 & 47.4 & 43.2 & 59.9 & 43.0 & 65.3 \\
-BoT-SORT (def.)+SOF & -- & YOLO11l, 1280/1024 & 45.8 & 39.4 & 56.1 & 43.2 & 65.5 \\
-ByteTrack (val)+UC & -- & YOLO11l$^{\star}$, 1280 & 49.7 & 46.7 & 63.4 & -- & -- \\
-BoT-SORT+R (val)+UC & -- & YOLO11l$^{\star}$, 1280 & 51.0 & \textbf{47.5} & 64.4 & -- & -- \\
-TrackTrack+R (val)+UC & -- & YOLO11l$^{\star}$, 1280 & \textbf{51.4} & 46.9 & \textbf{65.3} & -- & -- \\
+\multicolumn{8}{@{}l}{\emph{\textbf{Ours (Virtual Tripod)}: shared YOLO11l, official TrackEval rules$^{b}$}} \\
+ByteTrack (def., off; baseline) & -- & YOLO11l, 1280/1024 & 43.5 & 41.5 & 53.5 & 43.0 & 65.0 \\
+ByteTrack (def.)+SOF sim.\ (\textbf{Ours}) & -- & YOLO11l, 1280/1024 & 47.4 & 43.2 & 59.9 & 43.0 & 65.3 \\
+BoT-SORT (def.)+SOF sim.\ (\textbf{Ours}) & -- & YOLO11l, 1280/1024 & 45.8 & 39.4 & 56.1 & 43.2 & 65.5 \\
+ByteTrack (val)+UC-CMC (\textbf{Ours}) & -- & YOLO11l$^{\star}$, 1280 & 49.7 & 46.7 & 63.4 & -- & -- \\
+BoT-SORT+R (val)+UC-CMC (\textbf{Ours}) & -- & YOLO11l$^{\star}$, 1280 & 51.0 & \textbf{47.5} & 64.4 & -- & -- \\
+TrackTrack+R (val)+UC-CMC (\textbf{Ours}) & -- & YOLO11l$^{\star}$, 1280 & \textbf{51.4} & 46.9 & \textbf{65.3} & -- & -- \\
 \bottomrule
 \multicolumn{8}{@{}p{0.98\linewidth}@{\hspace{0pt}}}{\scriptsize Input size lists long side (px; e.g., $1088{\times}608$, $1600{\times}896$). Evaluation tool on VisDrone: $^{\dagger}$official MATLAB toolkit; $^{\ddagger}$py-motmetrics (released VisDrone inference also loads precomputed CMC files); $^{\S}$not stated. On UAVDT, FOLT and MM-Tracker use the VisDrone 3-class toolkit, HiMoTrack the official toolkit, DroneMOT an ``official server'', and UAVMOT evaluates cars only. $^{a}$Range reported for ByteTrack across \citet{folt,mmtracker,dronemot,jittrack,u2mot,himotrack}. $^{b}$UAVDT evaluated class-agnostic per official MOT ground truth (HOTA: $50.7\to 50.8$ on ByteTrack, $50.7\to 51.1$ on BoT-SORT); plain YOLO11l: default 1-epoch detector (Table~\ref{tab:main}); $^{\star}$backbone-frozen + clean-frame detector selected strictly on VisDrone \texttt{val} (Sec.~\ref{sec:protocol}); +R: shared OSNet-x0.25 embeddings; val: $\tau_{\mathrm{det}}$ calibrated on \texttt{val} and frozen on \texttt{test-dev} (Table~\ref{tab:valcal}). $^{c}$Omitted as non-comparable on UAVDT (OMCTrack trains on UAVDT train+test; RAMOTS trains on VisDrone-DET).}
 \end{tabular*}

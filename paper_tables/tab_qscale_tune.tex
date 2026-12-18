@@ -11,7 +11,7 @@ ByteTrack & No CMC, default $Q$ & 43.49 & 35.86 & 53.15 & 1018 & -- & -- \\
  & No CMC, $16Q$ & 44.86 & 36.67 & 55.29 & 931 & +1.37 & 16/17, $<$0.001 \\
  & No CMC, dose-$Q$ ($c=1$) & 44.08 & 36.23 & 54.00 & 973 & +0.59 & 14/17, 0.008 \\
  & No CMC, dose-$Q$ ($c=4$) & 44.16 & 36.32 & 54.05 & 957 & +0.66 & 14/17, 0.004 \\
- & CMC (SOF), default $Q$ & 47.35 & 37.14 & 60.71 & 346 & +3.86 & 16/17, $<$0.001 \\
+ & SOF + sim.\ proj.\ (Ours), def.\ $Q$ & 47.35 & 37.14 & 60.71 & 346 & +3.86 & 16/17, $<$0.001 \\
 \midrule
 OC-SORT & No CMC, default $Q$ & 38.37 & 29.43 & 50.36 & 887 & -- & -- \\
  & No CMC, $2Q$ & 38.41 & 29.44 & 50.47 & 859 & +0.05 & 10/17, 0.057 \\
@@ -20,19 +20,19 @@ OC-SORT & No CMC, default $Q$ & 38.37 & 29.43 & 50.36 & 887 & -- & -- \\
  & No CMC, $16Q$ & 38.58 & 29.47 & 50.84 & 828 & +0.21 & 9/17, 0.035 \\
  & No CMC, dose-$Q$ ($c=1$) & 38.47 & 29.44 & 50.61 & 867 & +0.11 & 9/17, 0.034 \\
  & No CMC, dose-$Q$ ($c=4$) & 38.49 & 29.46 & 50.63 & 848 & +0.13 & 10/17, 0.005 \\
- & CMC (SOF), default $Q$ & 41.71 & 29.92 & 58.44 & 355 & +3.35 & 14/17, $<$0.001 \\
+ & SOF + sim.\ proj.\ (Ours), def.\ $Q$ & 41.71 & 29.92 & 58.44 & 355 & +3.35 & 14/17, $<$0.001 \\
 \midrule
 \multicolumn{8}{@{}l}{\emph{(b) Separate hyperparameter tuning on val $\to$ frozen test-dev}} \\
-ByteTrack & Default params, no CMC & 43.49 & 35.86 & 53.15 & 1018 & -- & -- \\
- & Default params, CMC (SOF) & 47.35 & 37.14 & 60.71 & 346 & +3.86 & 16/17, $<$0.001 \\
+ByteTrack & Default params, no CMC (baseline) & 43.49 & 35.86 & 53.15 & 1018 & -- & -- \\
+ & Default params, + SOF sim.\ (Ours) & 47.35 & 37.14 & 60.71 & 346 & +3.86 & 16/17, $<$0.001 \\
  & Val-tuned (no-CMC grid), no CMC & 45.40 & 39.73 & 52.41 & 1474 & -- & -- \\
- & Val-tuned (no-CMC grid), + CMC & 49.45 & 40.78 & 60.41 & 533 & +4.05 & 15/17, $<$0.001 \\
- & Val-tuned (CMC grid), CMC (SOF) & 49.45 & 40.78 & 60.41 & 533 & +4.05 & 15/17, $<$0.001 \\
+ & Val-tuned (no-CMC grid), + SOF sim.\ (Ours) & 49.45 & 40.78 & 60.41 & 533 & +4.05 & 15/17, $<$0.001 \\
+ & Val-tuned (CMC grid), + SOF sim.\ (Ours) & 49.45 & 40.78 & 60.41 & 533 & +4.05 & 15/17, $<$0.001 \\
 \midrule
-OC-SORT & Default params, no CMC & 38.37 & 29.43 & 50.36 & 887 & -- & -- \\
- & Default params, CMC (SOF) & 41.71 & 29.92 & 58.44 & 355 & +3.35 & 14/17, $<$0.001 \\
+OC-SORT & Default params, no CMC (baseline) & 38.37 & 29.43 & 50.36 & 887 & -- & -- \\
+ & Default params, + SOF sim.\ (Ours) & 41.71 & 29.92 & 58.44 & 355 & +3.35 & 14/17, $<$0.001 \\
  & Val-tuned (no-CMC grid), no CMC & 42.60 & 35.93 & 50.99 & 1284 & -- & -- \\
- & Val-tuned (no-CMC grid), + CMC & 46.09 & 36.47 & 58.67 & 581 & +3.49 & 14/17, $<$0.001 \\
- & Val-tuned (CMC grid), CMC (SOF) & 46.13 & 36.45 & 58.78 & 590 & +3.52 & 14/17, $<$0.001 \\
+ & Val-tuned (no-CMC grid), + SOF sim.\ (Ours) & 46.09 & 36.47 & 58.67 & 581 & +3.49 & 14/17, $<$0.001 \\
+ & Val-tuned (CMC grid), + SOF sim.\ (Ours) & 46.13 & 36.45 & 58.78 & 590 & +3.52 & 14/17, $<$0.001 \\
 \bottomrule
 \end{tabular}

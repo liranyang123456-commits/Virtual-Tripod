@@ -24,7 +24,7 @@ CMC_NAME = {"off": "none", "sof": "SOF (BoxMOT default)",
             "sof_blind": "SOF, blind (no mask)",
             "sof_oracle": "SOF, oracle mask (GT boxes)",
             "ecc": "ECC", "orb": "ORB", "sift": "SIFT (BoxMOT)",
-            "pc": "Phase correlation (2 DOF)",
+            "pc": "Phase correlation (2 DOF, \\textbf{Ours})",
             "sift_pa4": "SIFT + partial affine (4 DOF)",
             "sift_aff6": "SIFT + affine (6 DOF)",
             "sift_h8": "SIFT + homography (8 DOF)"}
@@ -437,7 +437,7 @@ def main():
                           "boosttrack"], a.cmc, out / "tab_reid.tex")
     if a.vd_runs and a.ua_runs:
         cols = [("none", "off"), ("default", "sof_default"),
-                ("similarity", "sof"), ("generic", "sof_eps")]
+                ("sim.\\ (\\textbf{Ours})", "sof"), ("generic", "sof_eps")]
         path_table([("VisDrone2019-MOT test-dev", a.vd_runs, "cw", cols),
                     ("UAVDT-M test", a.ua_runs, "ca", cols)],
                    tr, out / "tab_path.tex")

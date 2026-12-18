@@ -520,8 +520,8 @@ def main():
     )
     draw_real_panel(
         ax_c, im, meta, "sof", show, X1, X2, Y1, Y2,
-        "Virtual Tripod + UC-CMC", "0 IDSW (all kept)", TEAL,
-        "exact sim. + UC-CMC | dashed: warped prior",
+        "Virtual Tripod + UC-CMC (Ours)", "0 IDSW (all kept)", TEAL,
+        "exact sim. + UC-CMC (Ours) | warped prior",
         extra_gate_px=3.0,
     )
 
@@ -558,8 +558,8 @@ def main():
     series = [
         (vd["off"], RED,       "o", False, "-",  "VisDrone, no CMC"),
         (ua["off"], "#8E241C", "D", False, "--", "UAVDT, no CMC"),
-        (vd["sof"], BLUE,      "o", True,  "-",  "VisDrone, CMC"),
-        (ua["sof"], TEAL,      "D", True,  "--", "UAVDT, CMC"),
+        (vd["sof"], BLUE,      "o", True,  "-",  "VisDrone, + CMC (Ours)"),
+        (ua["sof"], TEAL,      "D", True,  "--", "UAVDT, + CMC (Ours)"),
     ]
     for y, c, m, filled, ls, lab in series:
         axd.plot(x, y, ls=ls, color=c, lw=1.45, marker=m, ms=4.1 if m == "o" else 3.6,
@@ -575,8 +575,8 @@ def main():
     ends = [
         ("VisDrone, no CMC", vd["off"][-1], 0.94, RED),
         ("UAVDT, no CMC",    ua["off"][-1], 1.06, "#8E241C"),
-        ("UAVDT, CMC",       ua["sof"][-1], 1.24, TEAL),
-        ("VisDrone, CMC",    vd["sof"][-1], 0.72, BLUE),
+        ("UAVDT, + CMC (Ours)",    ua["sof"][-1], 1.24, TEAL),
+        ("VisDrone, + CMC (Ours)", vd["sof"][-1], 0.72, BLUE),
     ]
     for lab, yv, fac, col in ends:
         axd.annotate(lab, (4, yv), xytext=(4.15, yv * fac), fontsize=5.4, fontweight="bold",

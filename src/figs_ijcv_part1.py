@@ -71,7 +71,7 @@ def make_fig_qual():
     stroke = [pe.withStroke(linewidth=1.7, foreground="black")]
     specs = [
         ("off", "No CMC (uncompensated)", "17 IDSW in frame 138", S.VERM),
-        ("sof", "SOF CMC (exact similarity)", "0 IDSW (all preserved)", S.BLUE),
+        ("sof", "SOF + Sim. Proj. (Ours)", "0 IDSW (all preserved)", S.BLUE),
     ]
     for ax, (arm, title, badge, bcol) in zip(axes, specs):
         ax.imshow(im[Y1:Y2, X1:X2])
@@ -242,8 +242,8 @@ def make_fig_cmc_dose():
     a.set_xlim(q[0] / 1.30, q[-1] * 2.15)
     a.text(q[-2] * 0.92, ref[-2] + 1.15, "No CMC", color=S.VERM, ha="right",
            va="bottom", fontsize=6.4, fontweight="bold")
-    a.text(q[-2] * 1.15, cmc[-2] - 0.52, "SOF CMC", color=S.BLUE, ha="left",
-           va="center", fontsize=6.4, fontweight="bold")
+    a.text(q[-2] * 1.12, cmc[-2] - 0.52, "SOF + Sim. (Ours)", color=S.BLUE, ha="left",
+           va="center", fontsize=6.1, fontweight="bold")
     # Reduction bracket at Q5
     xb = q[-1] * 1.24
     a.annotate("", xy=(xb, cmc[-1]), xytext=(xb, ref[-1]),
