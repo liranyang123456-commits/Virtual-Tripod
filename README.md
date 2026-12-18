@@ -77,23 +77,26 @@ python src/figs_publication.py
 
 | Paper item | Generator script | Source data / table |
 |---|---|---|
-| Fig. 1 (3D frustum, failure/recovery & relative dose) | `src/fig_teaser_grand.py`, `src/rel_dose.py` | `results/rel_dose.json` |
-| Fig. 2 (Virtual Tripod architecture) | `src/fig_framework_hybrid.py` | Real VisDrone visual assets |
-| Table 2 (4-dataset inventory & ego-motion profile) | `src/dataset_stats.py`, `src/dose_check.py`, `src/object_area.py` | `results/*_dose_stats.json` |
-| Table 3, Fig. 3, Table S5 (panoramic 10-tracker matrix) | `src/make_sota.py`, `src/bench_ext_sota.py`, `src/figs_panorama_v7.py`, `src/figs_ijcv_part2.py` | `results/sota.json`, `results/ext_sota_report.json`, `paper_tables/tab_panorama_sota.tex` |
-| Table 4, Table S4 (HL effect sizes, Holm $p$, TOST, regression) | `src/stats_equiv.py` | `results/stats_equiv.json`, `paper_tables/tab_effect.tex` |
-| Table 5, Fig. 4 (zero-leakage val-calibrated 9-tracker SOTA) | `src/bench_val_calibrated_sota.py`, `src/figs_panorama_v7.py`, `src/figs_ijcv_part2.py` | `results/val_calibrated_sota_report.json`, `paper_tables/tab_val_calibrated.tex` |
-| Table 6, Fig. 5 (fair protocol-annotated literature SOTA audit) | `src/fig_sota_fair.py` + verified original papers | `paper_tables/tab_literature.tex` |
-| Fig. 6, Table 7, Table S15 (dose quintiles & per-class) | `src/bench_analyze.py`, `src/figs_ijcv_part1.py`, `src/figs_uccmc_v6.py` | `results/an_*_cmc.json`, `paper_tables/tab_reldose.tex`, `paper_tables/tab_perclass.tex` |
-| Table 8 (frame subsampling causal intervention) | `src/bench_subsample.py`, `src/make_tables.py` | `paper_tables/tab_subsample.tex` |
-| Tables 9–10, S7–S10 (warp estimators, masking, state path) | `src/bench_warp_variants.py`, `src/bench_project_sim.py`, `src/make_tables.py` | `paper_tables/tab_ladder_*.tex`, `paper_tables/tab_path.tex` |
-| Fig. 7, Tables S11–S12 (warp rotation noise) | `src/bench_noise.py`, `src/figs_ijcv_part1.py` | `results/an_td_v11l_*_noise.json` |
-| Table 11, Fig. 8, Prop. 4 MC & timing (UC-CMC) | `src/uccmc*.py`, `src/bench_uccmc_timing.py`, `src/figs_ijcv_part2.py` | `results/uccmc_td/*.json`, `results/uccmc_timing.json`, `paper_tables/tab_uccmc_td.tex` |
-| Tables S13–S14, S16 (ReID, buffers, Q-scaling, tuning) | `src/bench_reid.py`, `src/buffer_table.py`, `src/bench_qscale.py` | `paper_tables/tab_reid.tex`, `tab_buffer.tex`, `tab_qscale_tune.tex` |
-| Fig. 9, Table S17 (virtual-camera & Oracle CMC) | `src/bench_canvas_oracle.py`, `src/figs_ijcv_part2.py` | `results/canvas_oracle_report.json`, `paper_tables/tab_canvas_oracle.tex` |
-| Fig. 10 (3-regime qualitative comparison) | `src/fig_qual_results.py` | Frozen `test-dev` ByteTrack runs |
-| Figs. S1–S2, Mid-Air Exps A/C/D/E1/E3/E7 & VisDrone E2 | `src/exp_*.py`, `src/figs_publication.py` | `paper_tables/tab_e2_*.tex` |
-| VisDrone-VID 80-sequence 3D poses | `src/vggt_*.py`, `src/package_pseudogt.py` | `pseudogt/` (`SHA256SUMS`) |
+| Fig. 1 (camera-motion failure, recovery, relative dose) | `src/fig_teaser_grand.py`, `src/rel_dose.py` | `results/rel_dose.json` |
+| Fig. 2 (Virtual Tripod overview) | `src/fig_framework_hybrid.py` | Real VisDrone frames |
+| Table 2 (datasets and ego-motion profiles) | `src/dataset_stats.py`, `src/dose_check.py`, `src/object_area.py` | `results/*_dose_stats.json` |
+| Table 3 (trackers and Kalman size states) | hand-written from tracker source code | `paper_tables/` |
+| Table 4, Fig. 3, Tables 7-8 (10-tracker paired comparison, full CLEAR counts, extended trackers) | `src/make_sota.py`, `src/bench_ext_sota.py`, `src/figs_panorama_v7.py`, `src/figs_ijcv_part2.py` | `results/sota.json`, `results/ext_sota_report.json`, `paper_tables/tab_panorama_sota.tex`, `tab_sota.tex`, `tab_gain.tex`, `tab_ext_sota.tex` |
+| Table 5 (HL effect sizes, Holm p, TOST, pooled regression) | `src/stats_equiv.py` | `results/stats_equiv.json`, `paper_tables/tab_effect.tex` |
+| Table 6, Fig. 4 (validation-calibrated 9-tracker results) | `src/bench_val_calibrated_sota.py`, `src/figs_panorama_v7.py` | `results/val_calibrated_sota_report.json`, `paper_tables/tab_val_calibrated.tex` |
+| Table 9, Fig. 5 (protocol-annotated literature comparison) | `src/fig_sota_fair.py` + original papers | `paper_tables/tab_literature.tex` |
+| Fig. 6, Tables 10-11 (dose response, relative dose, per class) | `src/bench_analyze.py`, `src/rel_dose.py`, `src/figs_ijcv_part1.py` | `results/an_*_cmc.json`, `paper_tables/tab_reldose.tex`, `tab_perclass.tex` |
+| Table 12 (frame subsampling) | `src/bench_subsample.py`, `src/make_tables.py` | `paper_tables/tab_subsample.tex` |
+| Tables 13-16 (warp estimators, all trackers, masking, state-update path) | `src/bench_warp_variants.py`, `src/bench_project_sim.py`, `src/make_tables.py` | `paper_tables/tab_ladder_*.tex`, `tab_gating_*.tex`, `tab_path.tex` |
+| Fig. 7, Table 17 (warp rotation noise) | `src/bench_noise.py`, `src/figs_ijcv_part1.py` | `results/an_td_v11l_*_noise.json`, `paper_tables/tab_noise_*.tex` |
+| Table 18, Fig. 8, Prop. 4 Monte Carlo and timing (UC-CMC) | `src/uccmc*.py`, `src/bench_uccmc_timing.py`, `src/figs_ijcv_part2.py` | `results/uccmc_td/*.json`, `results/uccmc_timing.json`, `paper_tables/tab_uccmc_td.tex` |
+| Tables 19-21 (appearance, buffers, Q scaling and tuning) | `src/bench_reid.py`, `src/buffer_table.py`, `src/bench_qscale.py` | `paper_tables/tab_reid.tex`, `tab_buffer.tex`, `tab_qscale_tune.tex` |
+| Table 22, Fig. 9 (virtual camera and Oracle CMC) | `src/bench_canvas_oracle.py`, `src/figs_ijcv_part2.py` | `results/canvas_oracle_report.json`, `paper_tables/tab_canvas_oracle.tex` |
+| Fig. 10 (qualitative comparison) | `src/fig_qual_results.py` | Frozen `test-dev` ByteTrack runs |
+| Figs. 11-12, Table 23 (Mid-Air Exps A/C/D/E1/E3/E7, VisDrone E2) | `src/exp_*.py`, `src/figs_publication.py` | `paper_tables/tab_e2_*.tex` |
+| VisDrone-VID 80-sequence camera poses | `src/vggt_*.py`, `src/package_pseudogt.py` | `pseudogt/` (`SHA256SUMS`) |
+
+The manuscript is self-contained: there is no appendix and no supplementary file.
 
 ## Camera-Pose Corpus (`pseudogt/`)
 

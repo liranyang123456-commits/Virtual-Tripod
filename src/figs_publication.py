@@ -90,7 +90,7 @@ def figA():
     a2.set_ylabel("Mean SAM 2 IoU")
     a2.set_ylim(0.0, 1.02)
     a2.legend(loc="lower left", bbox_to_anchor=(0.04, 0.06), fontsize=5.8, borderaxespad=0)
-    S.panel_letter(a2, "b", dx=-0.18, dy=1.04)
+    S.panel_letter(a2, "b", dx=-0.24, dy=1.06)
 
     fig.savefig(OUT / "expA_fig1_v3.png")
     plt.close(fig)
@@ -99,8 +99,8 @@ def figA():
 
 def figC():
     cl = json.loads((DATA / "expC_results.json").read_text(encoding="utf-8"))
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W_FULL, 47 * MM),
-                                 gridspec_kw={"wspace": 0.34})
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(W_FULL, 49 * MM),
+                                 gridspec_kw={"wspace": 0.44})
     S.style_axis(a1, "y")
     S.style_axis(a2, None)
     a2.grid(True, linestyle="-", lw=0.45, color="#CBD5E1", alpha=0.60, zorder=0)
@@ -143,7 +143,7 @@ def figC():
     a2.text(0.05, 0.92, "Diagonal: zero gain", transform=a2.transAxes,
             fontsize=5.7, color=S.INK2)
     a2.legend(loc="lower right", fontsize=5.8, borderaxespad=0.35)
-    S.panel_letter(a2, "b", dx=-0.18, dy=1.04)
+    S.panel_letter(a2, "b", dx=-0.24, dy=1.06)
 
     fig.savefig(OUT / "expC_fig.png")
     plt.close(fig)
@@ -198,7 +198,7 @@ def figE5():
     a2.set_xlabel("High-dose half ego speed (px/frame, log)")
     a2.set_ylabel(r"$\Delta$MOTA (CMC $-$ No CMC)")
     a2.legend(loc="upper left", fontsize=5.7, borderaxespad=0.25)
-    S.panel_letter(a2, "b", dx=-0.18, dy=1.04)
+    S.panel_letter(a2, "b", dx=-0.24, dy=1.06)
 
     fig.savefig(OUT / "expE5_dose.png")
     plt.close(fig)
